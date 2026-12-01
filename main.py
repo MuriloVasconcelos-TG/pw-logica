@@ -1,38 +1,19 @@
-def somar (a, b):
-    return a + b
+alunos = {}
+def cadastrar(nome, nota):
+    alunos[nome] = nota
 
+def buscar(nome):
+    return alunos.get(nome)
 
-def subtrair (a, b):
-    return a - b
+def media_geral():
+    if len(alunos) == 0:
+        return None
+    return sum(alunos.values()) / len(alunos)
 
+cadastrar("Ana", 8.5)
+cadastrar("João", 7.5)
+cadastrar("Ricardo", 10)
 
-def multiplicar (a, b):
-    return a * b
-
-
-def dividir (a, b):
-    return a / b
-
-print("===== CALCULADORA =====")
-print("1 - Somar")
-print("2 - Subtrair")
-print("3 - Multiplicar")
-print("4 - Dividir")
-
-opcao = input("Escolha a operação: ")
-a = float(iunput("Digite o primeiro numero"))
-b = float(iunput("Digite o segundo numero"))
-if opcao == "1":
-    print(f"Resultado: {somar(a,b)}")
-elif opcao == "2":
-    print(f"Resultado: {subtrair(a, b)}")
-elif opcao == "3":
-    print(f"Resultado: (a, b)")
-elif opcao == "4":
-    resultado = dividir(a, b)
-    if resultado is None:
-        print("Erro: divisão por 0!")
-    else: print(f"Resultado {resultado}")
-
-else:
-    print("Opção inválida!")
+print(f"Nota da Ana: {buscar('ana')}")
+print(f"Nota do Ricardo {buscar('Ricardo')}")
+print(f"Média geral: {media_geral():.2f}")
