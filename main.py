@@ -1,21 +1,66 @@
-agenda = {}
+tabuleiro = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
 
-agenda["Ana"]   = "51 99999-1111"
-agenda["Brun0"] = "51 98888-2222"
-agenda["Carla"] = "51 97777-3333"
 
-print("telefone de Ana ", agenda["Ana"])
-print("telefone de Diego: ", agenda.get("Diego", "Não cadastrado"))
+def mostrar(tabuleiro):
+    print()
+    for i, linha in enumerate(tabuleiro):
+        print(f" {linha[0]} | {linha[1]} | {linha[2]} ")
+        if i < 2:
+            print("---+---+---")
+    print()
 
-agenda["Bruno"] = "51 96666-4444"
 
-del agenda ["Carla"]
+def jogar(tabuleiro, linha, coluna, simbolo):
+    if tabuleiro[linha][coluna] != " ":
+        return False
+    tabuleiro[linha][coluna] = simbolo
+    return True
 
-print("\n==== AGENDA ====")
-for nome, telefone in agenda.items():
-    print(f"{nome}: {telefone}")
 
-print(f"\nTotal de contatos: {len(agenda)}")
+def venceu(tabuleiro, simbolo):
+    for i in range(3):
+        if all(tabuleiro[i][j] == simbolo for j in range(3)):
+            return True
+        if all(tabuleiro[j][i] == simbolo for j in range(3)):
+            return True
+    if all(tabuleiro[i][i] == simbolo for i in range(3)):
+        return True
+    if all(tabuleiro[i][2 - i] == simbolo for i in range(3)):
+        return True
+    return False
 
-if "Ana" in agenda:
-    print("Ana está na agenda")
+
+while True:
+    tabuleiro = [[" ", " ", " "], [" ", " ", " "], [" ", " ", " "]]
+    jogador = "X"
+    jogadas = 0
+
+    while True:
+        mostrar(tabuleiro)
+        print(f"Vez do jogador {jogador}")
+        linha = int(input("Linha (0-2): "))
+        coluna = int(input("Coluna (0-2): "))
+
+        if not jogar(tabuleiro, linha, coluna, jogador):
+            print("Casa ocupada ou inválida! Tente de novo.")
+            continue
+
+        jogadas += 1
+
+        if venceu(tabuleiro, jogador):
+            mostrar(tabuleiro)
+            print(f"Jogador {jogador} venceu!")
+            break
+        
+
+        if jogadas == 9:
+            mostrar(tabuleiro)
+            print("Empate!")
+            break
+
+        jogador = "O" if jogador == "X" else "X"
+
+    resposta = input("Jogar de novo? (s/n): ")
+    if resposta.lower() != "s":
+        print("Obrigado por jogar!")
+        break
