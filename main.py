@@ -1,16 +1,10 @@
-def situacao(nota):
-    if nota >= 7:
-        return "Aprovado"
-    elif nota >= 5:
-        return "Recuperação"
-    else:
-        return "Reprovado"
-    
-print(situacao(8.5))
-print(situacao(6.0))
-print(situacao(3.0))
+def quadrado(n):
+    return n * n
 
-nome = input("Qual nome do aluno(a): ")
-nota = float(input("Qual nota: "))
-print(f"O nome é: {nome} e a nota foi: {nota}")
-print(situacao(nota))
+def cubo(n):
+    return n * n * n
+
+valor = int(input("Digite o valor: "))
+
+print(f"'Quadrado de {valor}: {quadrado(valor)}")
+print(f"Cubo de {valor}: {cubo(valor)}")
