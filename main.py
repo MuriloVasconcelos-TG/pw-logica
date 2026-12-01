@@ -1,6 +1,16 @@
-def dobro(numero):
-    return numero * 2
+def situacao(nota):
+    if nota >= 7:
+        return "Aprovado"
+    elif nota >= 5:
+        return "Recuperação"
+    else:
+        return "Reprovado"
+    
+print(situacao(8.5))
+print(situacao(6.0))
+print(situacao(3.0))
 
-resultado = dobro(5)
-print(f"O dobro de 5 é {resultado}")
-print(f"O dobro de 10 é {dobro(10)}")
+nome = input("Qual nome do aluno(a): ")
+nota = float(input("Qual nota: "))
+print(f"O nome é: {nome} e a nota foi: {nota}")
+print(situacao(nota))
