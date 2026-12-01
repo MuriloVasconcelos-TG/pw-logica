@@ -1,10 +1,38 @@
-def quadrado(n):
-    return n * n
+def somar (a, b):
+    return a + b
 
-def cubo(n):
-    return n * n * n
 
-valor = int(input("Digite o valor: "))
+def subtrair (a, b):
+    return a - b
 
-print(f"'Quadrado de {valor}: {quadrado(valor)}")
-print(f"Cubo de {valor}: {cubo(valor)}")
+
+def multiplicar (a, b):
+    return a * b
+
+
+def dividir (a, b):
+    return a / b
+
+print("===== CALCULADORA =====")
+print("1 - Somar")
+print("2 - Subtrair")
+print("3 - Multiplicar")
+print("4 - Dividir")
+
+opcao = input("Escolha a operação: ")
+a = float(iunput("Digite o primeiro numero"))
+b = float(iunput("Digite o segundo numero"))
+if opcao == "1":
+    print(f"Resultado: {somar(a,b)}")
+elif opcao == "2":
+    print(f"Resultado: {subtrair(a, b)}")
+elif opcao == "3":
+    print(f"Resultado: (a, b)")
+elif opcao == "4":
+    resultado = dividir(a, b)
+    if resultado is None:
+        print("Erro: divisão por 0!")
+    else: print(f"Resultado {resultado}")
+
+else:
+    print("Opção inválida!")
