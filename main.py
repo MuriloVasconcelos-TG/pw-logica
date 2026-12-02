@@ -1,12 +1,9 @@
-num1 = float(input("Digite um número: "))
-num2 = float(input("Digite um número: "))
+numero = float(input("Digite seu número: "))
 
-adicao = num1 + num2
-subtracao = num1 - num2
-multiplicacao = num1 * num2
-divisao = num1 / num2
+dobro = numero * 2
+triplo = numero * 3
+metade = numero / 2
 
-
-if num2 is 0 in divisao: print("Divisão por 0, inválido!")
-
-else: divisao= num1 / num2
+print(f"\nDobro: {dobro}")
+print(f"\nTriplo: {triplo}")
+print(f"\nMetade: {metade}")
