@@ -1,5 +1,12 @@
-nome = input("Digite seu nome: ")
-cidade = input("Digite sua cidade: ")
-anos = int(input("Digite sua idade: "))
+num1 = float(input("Digite um número: "))
+num2 = float(input("Digite um número: "))
 
-input(f"Seja bem vindo {nome} que more em {cidade} e tem {anos} anos.")
+adicao = num1 + num2
+subtracao = num1 - num2
+multiplicacao = num1 * num2
+divisao = num1 / num2
+
+
+if num2 is 0 in divisao: print("Divisão por 0, inválido!")
+
+else: divisao= num1 / num2
