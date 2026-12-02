@@ -1,11 +1,7 @@
-def calcular_reajuste(salario_atual):
-    aumento = salario_atual * 0.15
-    novo_salario = salario_atual + aumento
-    return aumento, novo_salario
+celsius = float(input("Digite a temperatura em Celsius: "))
+fahrenheit = (celsius * 1.8) + 32
+print(f"Temperatura em Fahrenheit {fahrenheit:.1f} °F\n")
 
-salario = float(input("Digite o salário atual: R$ "))
-valor_aumento, salario_final = calcular_reajuste(salario)
-
-print(f"\nAumento (15%): R$ {valor_aumento:.2f}")
-print(f"Novo salário: R$ {salario_final:.2f}")
-
+fahrenheit_in = float(input("Digite a temperatura em Fahrenheit: "))
+celsius_out = (fahrenheit_in - 32) / 1.8
+print(f"Temperatura em Celsiu: {celsius_out:.1} °C")
