@@ -1,9 +1,11 @@
-numero = float(input("Digite seu número: "))
+def calcular_reajuste(salario_atual):
+    aumento = salario_atual * 0.15
+    novo_salario = salario_atual + aumento
+    return aumento, novo_salario
 
-dobro = numero * 2
-triplo = numero * 3
-metade = numero / 2
+salario = float(input("Digite o salário atual: R$ "))
+valor_aumento, salario_final = calcular_reajuste(salario)
 
-print(f"\nDobro: {dobro}")
-print(f"\nTriplo: {triplo}")
-print(f"\nMetade: {metade}")
+print(f"\nAumento (15%): R$ {valor_aumento:.2f}")
+print(f"Novo salário: R$ {salario_final:.2f}")
+
